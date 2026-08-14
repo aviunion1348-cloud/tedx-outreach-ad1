@@ -11,6 +11,8 @@ const LINKS = [
   { href: "/shortlist", label: "003_SHORTLIST" },
   { href: "/insights", label: "004_INSIGHTS" },
   { href: "/about", label: "005_ABOUT" },
+  { href: "/faq", label: "006_FAQ" },
+  { href: "/terms", label: "007_TERMS" },
 ];
 
 export default function Nav() {
