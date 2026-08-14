@@ -3,22 +3,22 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Chrome } from "@/components/chrome/Chrome";
 
-const clash = localFont({
+const serif = localFont({
   src: [
-    { path: "../public/fonts/ClashDisplay-400.woff2", weight: "400" },
-    { path: "../public/fonts/ClashDisplay-500.woff2", weight: "500" },
-    { path: "../public/fonts/ClashDisplay-600.woff2", weight: "600" },
-    { path: "../public/fonts/ClashDisplay-700.woff2", weight: "700" },
+    { path: "../public/fonts/instrumentserif-400.woff2", weight: "400" },
+    { path: "../public/fonts/instrumentserif-400-italic.woff2", weight: "400", style: "italic" },
   ],
   variable: "--font-display",
   display: "swap",
 });
 
-const satoshi = localFont({
+const barlow = localFont({
   src: [
-    { path: "../public/fonts/Satoshi-400.woff2", weight: "400" },
-    { path: "../public/fonts/Satoshi-500.woff2", weight: "500" },
-    { path: "../public/fonts/Satoshi-700.woff2", weight: "700" },
+    { path: "../public/fonts/barlow-300.woff2", weight: "300" },
+    { path: "../public/fonts/barlow-400.woff2", weight: "400" },
+    { path: "../public/fonts/barlow-500.woff2", weight: "500" },
+    { path: "../public/fonts/barlow-600.woff2", weight: "600" },
+    { path: "../public/fonts/barlow-700.woff2", weight: "700" },
   ],
   variable: "--font-body",
   display: "swap",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${clash.variable} ${satoshi.variable} ${jbm.variable}`}>
+    <html lang="en" className={`${serif.variable} ${barlow.variable} ${jbm.variable}`}>
       <body>
         <Chrome>{children}</Chrome>
       </body>

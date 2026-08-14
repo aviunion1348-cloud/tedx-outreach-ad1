@@ -77,11 +77,23 @@ export function Chrome({ children }: { children: React.ReactNode }) {
     };
     document.addEventListener("txj:reveal", onReveal);
 
+    // Section assembly reveal on scroll
+    const assemblyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) en.target.classList.add("is-visible");
+        });
+      },
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll(".section-reveal").forEach((el) => assemblyObserver.observe(el));
+
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerover", onHover);
       window.removeEventListener("click", onClick);
       document.removeEventListener("txj:reveal", onReveal);
+      assemblyObserver.disconnect();
     };
   }, [hydrate]);
 

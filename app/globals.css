@@ -118,22 +118,69 @@ body {
   border: 2px solid #0a0a10;
 }
 
-/* ---- glass panel ---- */
+/* ---- liquid-glass panels (space-travel style + TEDx red accent) ---- */
 .glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: none;
   border-radius: var(--radius);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(235, 0, 40, 0) 55%,
+    rgba(235, 0, 40, 0.25) 80%,
+    rgba(235, 0, 40, 0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.glass:hover {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 0 30px rgba(235, 0, 40, 0.08);
 }
 .glass-strong {
-  background: linear-gradient(160deg, rgba(20, 20, 28, 0.92), rgba(8, 8, 12, 0.94));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: none;
   border-radius: var(--radius);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 1);
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.glass-strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(235, 0, 40, 0.35) 80%,
+    rgba(235, 0, 40, 0.6) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* ---- label caps ---- */
@@ -575,4 +622,137 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .click-ripple { animation: none; display: none; }
+}
+
+/* ============================================================
+   Space-travel liquid-glass theme extensions
+   ============================================================ */
+
+/* serif headings */
+.font-display, h1, h2, h3, .font-display {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* nebula drift (space backdrop) */
+@keyframes nebulaDrift {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.2; }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.18); opacity: 0.4; }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.2; }
+}
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: nebulaDrift 22s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+/* shooting star */
+@keyframes shoot {
+  0% { transform: translate(0,0) rotate(-30deg); opacity: 0; }
+  8% { opacity: 1; }
+  30% { transform: translate(-40vw,22vh) rotate(-30deg); opacity: 0; }
+  100% { transform: translate(-40vw,22vh) rotate(-30deg); opacity: 0; }
+}
+.shooting-star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff, 0 0 20px rgba(255,255,255,.6);
+  animation: shoot 9s linear infinite;
+  opacity: 0;
+}
+
+/* 3D tilt card */
+.tilt3d { transform-style: preserve-3d; will-change: transform; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.scroll3d { perspective: 1400px; }
+.scroll3d > * { transform-style: preserve-3d; }
+
+/* float */
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.anim-float { animation: floatY 6s ease-in-out infinite; }
+@keyframes driftY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+.anim-drift { animation: driftY 7s ease-in-out infinite; }
+
+/* red pulse ring for live/active */
+@keyframes ringPulse { 0%{box-shadow:0 0 0 0 rgba(235,0,40,.4)} 100%{box-shadow:0 0 0 14px rgba(235,0,40,0)} }
+.anim-ring-pulse { animation: ringPulse 2.5s infinite; }
+
+/* soft red glow pulse for CTAs */
+@keyframes softPulse { 0%,100%{box-shadow:inset 0 1px 1px rgba(255,255,255,.15),0 0 0 0 rgba(235,0,40,.1)} 50%{box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 0 26px 2px rgba(235,0,40,.15)} }
+.soft-pulse { animation: softPulse 3s ease-in-out infinite; }
+
+/* text shine */
+@keyframes shine { to{background-position:-200% 0} }
+.text-shine {
+  background: linear-gradient(100deg, #fff 20%, rgba(255,255,255,.4) 40%, #fff 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+/* sweep shimmer */
+@keyframes sweep { 0%{transform:translateX(-120%)} 100%{transform:translateX(120%)} }
+.anim-sweep { position: relative; overflow: hidden; }
+.anim-sweep::after {
+  content:""; position:absolute; top:0; left:0; height:100%; width:40%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+  animation:sweep 2.8s ease-in-out infinite;
+}
+
+/* red gradient button (primary) stays red — space travel accent */
+.btn-primary {
+  background: linear-gradient(120deg, #eb0028, #ff3b55);
+  color: #fff;
+  box-shadow: 0 12px 30px -10px rgba(235,0,40,.7);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -12px rgba(235,0,40,.85);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .nebula, .shooting-star, .anim-float, .anim-drift, .anim-ring-pulse, .soft-pulse, .anim-sweep::after, .text-shine { animation:none !important; }
+}
+
+/* ============================================================
+   Cinematic + 3D scroll assembly (TEDx app)
+   ============================================================ */
+
+/* assembly: cinematic video scales/flattens as you scroll (driven by JS or CSS scroll) */
+@keyframes assemblyIn {
+  0% { transform: scale(1.6) translateY(-4%); filter: blur(6px); opacity: 0.6; }
+  100% { transform: scale(1) translateY(0); filter: blur(0); opacity: 1; }
+}
+.scroll-assembly { animation: assemblyIn 1.6s cubic-bezier(0.77, 0, 0.175, 1) forwards; transform-style: preserve-3d; }
+
+/* 3D scroll stage for card grids */
+.scroll3d { perspective: 1400px; }
+.scroll3d > * { transform-style: preserve-3d; }
+
+/* tilt3d card (GPU transform) */
+.tilt3d { transform-style: preserve-3d; will-change: transform; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+
+/* section reveal — digital assembly (clip-path de-fragmentation) */
+.section-reveal {
+  opacity: 0;
+  transform: scale(0.96) translateY(18px);
+  filter: blur(8px);
+  transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+  clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
+}
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-assembly, .section-reveal { animation: none !important; transform: none !important; filter: none !important; clip-path: none !important; opacity: 1 !important; }
 }

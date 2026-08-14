@@ -1,2 +1,7 @@
-import { redirect } from "next/navigation";
-export default function Home() { redirect("/space-travel.html"); }
+import { getAllSpeakers } from "@/lib/data";
+import HomeView from "@/components/field/HomeView";
+
+export default function HomePage() {
+  const speakers = getAllSpeakers();
+  return <HomeView speakers={speakers} />;
+}

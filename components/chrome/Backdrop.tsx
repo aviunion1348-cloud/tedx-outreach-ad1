@@ -2,6 +2,7 @@
 
 // The premium red/black background: watery displaced slashes + drifting ink
 // blobs + a slow light streak, layered under (and over) the moving MIST puffs.
+// Also mounts the cinematic streaming space-video layer beneath everything.
 
 const SLASHES = [
   { x: "10%", y: "-10%", rot: 62, len: "90vw" },
@@ -20,9 +21,14 @@ const MIST = [
   { size: 380, top: "30%", left: "34%", delay: 12, dur: 18, soft: true },
 ];
 
+import CinematicBackdrop from "./CinematicBackdrop";
+
 export default function Backdrop() {
   return (
     <>
+      {/* cinematic streaming space-video layer (bottom) */}
+      <CinematicBackdrop />
+
       {/* liquid slash field */}
       <div className="liquid-field" aria-hidden>
         {[
@@ -89,6 +95,16 @@ export default function Backdrop() {
             }}
           />
         ))}
+      </div>
+
+      {/* space-travel nebula + shooting stars */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <span className="nebula" style={{ width: "60vw", height: "60vw", top: "-15%", left: "-10%", background: "radial-gradient(circle, rgba(235,0,40,0.10), transparent 70%)" }} />
+        <span className="nebula" style={{ width: "40vw", height: "40vw", top: "45%", right: "-10%", animationDelay: "7s", background: "radial-gradient(circle, rgba(255,255,255,0.10), transparent 70%)" }} />
+        <span className="nebula" style={{ width: "30vw", height: "30vw", bottom: "-5%", left: "30%", animationDelay: "13s", background: "radial-gradient(circle, rgba(255,59,85,0.12), transparent 70%)" }} />
+        <span className="shooting-star" style={{ top: "18%", left: "78%", animationDelay: "2s" }} />
+        <span className="shooting-star" style={{ top: "55%", left: "22%", animationDelay: "5s" }} />
+        <span className="shooting-star" style={{ top: "35%", left: "60%", animationDelay: "8s" }} />
       </div>
     </>
   );
